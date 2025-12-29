@@ -1,0 +1,219 @@
+Finalized 10 Entities
+----------------------
+
+User
+Represents the system user, which can be a patient, insurance officer, or admin.
+
+Policy
+Represents an insurance policy linked to a user (policyholder).
+
+Claim
+Represents an insurance claim made by the policyholder (patient).
+
+ClaimHistory
+Represents a history record for a claim, tracking status changes over time.
+
+Document
+Represents a document (e.g., medical bill, prescription) uploaded for a claim.
+
+Hospital
+Represents a hospital where the treatment for a claim was provided.
+
+Payment
+Represents a payment made for a claim after it is approved.
+
+MedicalBill
+Represents a medical bill associated with a claim (can be a specialized form of Document).
+
+InsuranceOfficer
+Represents an insurance officer who processes claims.
+
+AuditLog
+Represents a log of actions taken by users, such as claim updates or policy changes, for tracking and auditing purposes.
+
+
+
+Folder Structure
+----------------
+
+health-insurance-claim-system/
+│
+├── pom.xml (or build.gradle)
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── healthinsurance/
+│   │   │           ├── userservice/                 # User Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for User
+│   │   │           │   │   └── UserController.java  # Handles API requests related to User
+│   │   │           │   ├── model/                   # Model Layer for User
+│   │   │           │   │   └── User.java            # User Entity Class
+│   │   │           │   │   └── Role.java            # Enum for User Roles (e.g., PATIENT, ADMIN)
+│   │   │           │   ├── repository/              # Repository Layer for User
+│   │   │           │   │   └── UserRepository.java  # JPA repository for User
+│   │   │           │   ├── service/                 # Service Layer for User
+│   │   │           │   │   └── UserService.java     # Business Logic for User
+│   │   │           ├── policyservice/               # Policy Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for Policy
+│   │   │           │   │   └── PolicyController.java # Handles API requests related to Policy
+│   │   │           │   ├── model/                   # Model Layer for Policy
+│   │   │           │   │   └── Policy.java          # Policy Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for Policy
+│   │   │           │   │   └── PolicyRepository.java # JPA repository for Policy
+│   │   │           │   ├── service/                 # Service Layer for Policy
+│   │   │           │   │   └── PolicyService.java   # Business Logic for Policy
+│   │   │           ├── claimservice/                # Claim Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for Claim
+│   │   │           │   │   └── ClaimController.java  # Handles API requests related to Claim
+│   │   │           │   ├── model/                   # Model Layer for Claim
+│   │   │           │   │   └── Claim.java           # Claim Entity Class
+│   │   │           │   │   └── ClaimStatus.java     # Enum for Claim Status (e.g., APPROVED, REJECTED)
+│   │   │           │   ├── repository/              # Repository Layer for Claim
+│   │   │           │   │   └── ClaimRepository.java  # JPA repository for Claim
+│   │   │           │   ├── service/                 # Service Layer for Claim
+│   │   │           │   │   └── ClaimService.java    # Business Logic for Claim
+│   │   │           ├── documentservice/             # Document Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for Document
+│   │   │           │   │   └── DocumentController.java # Handles API requests related to Document
+│   │   │           │   ├── model/                   # Model Layer for Document
+│   │   │           │   │   └── Document.java        # Document Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for Document
+│   │   │           │   │   └── DocumentRepository.java # JPA repository for Document
+│   │   │           │   ├── service/                 # Service Layer for Document
+│   │   │           │   │   └── DocumentService.java # Business Logic for Document
+│   │   │           ├── hospitalservice/             # Hospital Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for Hospital
+│   │   │           │   │   └── HospitalController.java # Handles API requests related to Hospital
+│   │   │           │   ├── model/                   # Model Layer for Hospital
+│   │   │           │   │   └── Hospital.java        # Hospital Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for Hospital
+│   │   │           │   │   └── HospitalRepository.java # JPA repository for Hospital
+│   │   │           │   ├── service/                 # Service Layer for Hospital
+│   │   │           │   │   └── HospitalService.java # Business Logic for Hospital
+│   │   │           ├── paymentservice/              # Payment Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for Payment
+│   │   │           │   │   └── PaymentController.java # Handles API requests related to Payment
+│   │   │           │   ├── model/                   # Model Layer for Payment
+│   │   │           │   │   └── Payment.java         # Payment Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for Payment
+│   │   │           │   │   └── PaymentRepository.java # JPA repository for Payment
+│   │   │           │   ├── service/                 # Service Layer for Payment
+│   │   │           │   │   └── PaymentService.java  # Business Logic for Payment
+│   │   │           ├── auditlogservice/             # AuditLog Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for AuditLog
+│   │   │           │   │   └── AuditLogController.java # Handles API requests related to AuditLog
+│   │   │           │   ├── model/                   # Model Layer for AuditLog
+│   │   │           │   │   └── AuditLog.java        # AuditLog Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for AuditLog
+│   │   │           │   │   └── AuditLogRepository.java # JPA repository for AuditLog
+│   │   │           │   ├── service/                 # Service Layer for AuditLog
+│   │   │           │   │   └── AuditLogService.java # Business Logic for AuditLog
+│   │   │           ├── medicalbillservice/          # MedicalBill Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for MedicalBill
+│   │   │           │   │   └── MedicalBillController.java # Handles API requests related to MedicalBill
+│   │   │           │   ├── model/                   # Model Layer for MedicalBill
+│   │   │           │   │   └── MedicalBill.java     # MedicalBill Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for MedicalBill
+│   │   │           │   │   └── MedicalBillRepository.java # JPA repository for MedicalBill
+│   │   │           │   ├── service/                 # Service Layer for MedicalBill
+│   │   │           │   │   └── MedicalBillService.java # Business Logic for MedicalBill
+│   │   │           ├── insuranceofficerservice/     # InsuranceOfficer Service Folder
+│   │   │           │   ├── controller/              # Controller Layer for InsuranceOfficer
+│   │   │           │   │   └── InsuranceOfficerController.java # Handles API requests related to InsuranceOfficer
+│   │   │           │   ├── model/                   # Model Layer for InsuranceOfficer
+│   │   │           │   │   └── InsuranceOfficer.java # InsuranceOfficer Entity Class
+│   │   │           │   ├── repository/              # Repository Layer for InsuranceOfficer
+│   │   │           │   │   └── InsuranceOfficerRepository.java # JPA repository for InsuranceOfficer
+│   │   │           │   ├── service/                 # Service Layer for InsuranceOfficer
+│   │   │           │   │   └── InsuranceOfficerService.java # Business Logic for InsuranceOfficer
+│   │   │           ├── common/ (shared components like exceptions, utilities)
+│   │   │           ├── config/ (security, database configuration)
+│   │   │           └── HealthInsuranceApplication.java (main class to run the Spring Boot app)
+│   │   ├── resources/
+│   │   │   ├── application.properties (database and other configurations)
+│   │   │   ├── static/
+│   │   │   ├── templates/
+│   │   │   └── application.yml (optional, if using YAML for configuration)
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── healthinsurance/
+│                   └── (unit and integration tests)
+│
+└── target/ (generated by Maven/Gradle build process)
+```
+
+---
+
+### **Updated Folder Structure Files:**
+
+#### **1. controller/**
+
+* `UserController.java`
+* `PolicyController.java`
+* `ClaimController.java`
+* `DocumentController.java`
+* `HospitalController.java`
+* `PaymentController.java`
+* `AuditLogController.java`
+* `MedicalBillController.java`
+* `InsuranceOfficerController.java`
+
+#### **2. model/**
+
+* `User.java`
+* `Policy.java`
+* `Claim.java`
+* `ClaimStatus.java` (Enum for claim statuses)
+* `Document.java`
+* `Hospital.java`
+* `Payment.java`
+* `AuditLog.java`
+* `MedicalBill.java`
+* `InsuranceOfficer.java`
+
+#### **3. repository/**
+
+* `UserRepository.java`
+* `PolicyRepository.java`
+* `ClaimRepository.java`
+* `DocumentRepository.java`
+* `HospitalRepository.java`
+* `PaymentRepository.java`
+* `AuditLogRepository.java`
+* `MedicalBillRepository.java`
+* `InsuranceOfficerRepository.java`
+
+#### **4. service/**
+
+* `UserService.java`
+* `PolicyService.java`
+* `ClaimService.java`
+* `DocumentService.java`
+* `HospitalService.java`
+* `PaymentService.java`
+* `AuditLogService.java`
+* `MedicalBillService.java`
+* `InsuranceOfficerService.java`
+
+#### **5. config/**
+
+* `SecurityConfig.java` (for Spring Security setup)
+* `DatabaseConfig.java` (optional for advanced database configuration)
+
+#### **6. common/**
+
+* `ExceptionHandler.java` (for global exception handling)
+* `Utility.java` (shared helper functions)
+
+#### **7. resources/**
+
+* `application.properties` or `application.yml` (database, security, application settings)
+
+#### **8. test/**
+
+* Unit and Integration tests for controllers, services, and repositories.
+
+

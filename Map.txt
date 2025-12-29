@@ -1,0 +1,218 @@
+package map;
+
+import java.util.HashMap;
+import java.util.Map;
+
+class InventoryManagement {
+	private static Map<String,Integer> inventory = new HashMap<>();
+	public static void addItem(String itemName, int quantity) {
+		inventory.put(itemName, inventory.getOrDefault(itemName, 0) + quantity);
+		System.out.println("Added " + quantity + " of item " + itemName + " to the inventory");
+	}
+	public static int getItemQuantity(String itemName) {
+        return inventory.getOrDefault(itemName, -1);  // -1 means item not found
+    }
+	public static void UpdateitemQuantity(String itemName,int newQuantity) {
+		if(inventory.containsKey(itemName)) {
+			inventory.put(itemName, newQuantity);
+			System.out.println("The item " + itemName + " is updated with new Quantity " + newQuantity);
+		}
+	}
+	public static void displayInventory() {
+	    if (inventory.isEmpty()) {
+	        System.out.println("Your inventory is empty.");
+	    } else {
+	        System.out.println("Your current inventory is: ");
+	        // Debug: Check if the map is populated
+	        System.out.println("Inventory size: " + inventory.size());
+	        
+	        // Iterating and printing item names and quantities
+	        for (Map.Entry<String, Integer> it : inventory.entrySet()) {
+	            System.out.println(it.getKey() + ": " + it.getValue());
+	        }
+	    }
+	}
+	public static void main(String args[]) { 
+		addItem("Apples", 10);
+		addItem("Bananas", 5);
+		addItem("Oranges", 8);
+		
+		int grapesQuantity = getItemQuantity("Grapes");
+        if (grapesQuantity != -1) {
+            System.out.println("Quantity of Grapes: " + grapesQuantity);
+        } else {
+            System.out.println("Grapes not found in inventory.");
+        }
+		
+		UpdateitemQuantity("Apples",15);
+		UpdateitemQuantity("Bananas",3);
+	
+		
+		displayInventory();
+		
+	}
+}
+	
+
+--------------------------------------------------------------
+package map;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Product1 {
+	String productName;
+	double productPrice;
+	public static void main(String args[]) {
+		HashMap <String, Double> map = new HashMap<>();
+		map.put("Laptop", 1200.00);
+		map.put("mouse", 25.50);
+		map.put("Keyboard", 75.00);
+		map.put("Calculator", 124.78);
+		map.put("Printer", 2000.99);
+		for(Map.Entry<String, Double> mapen : map.entrySet()) {
+			System.out.println("Product: " + mapen.getKey() + ", Price: $" + mapen.getValue());
+		}
+	}
+}
+---------------------------------------------------------------------------
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class IteratorExample {
+    public static void main(String[] args) {
+        //Create an ArrayList of String objects
+        ArrayList<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Cherry");
+        fruits.add("Date");
+        fruits.add("Elderberry");
+        fruits.add("Fig");
+        //Obtain an Iterator for this list
+        Iterator<String> iterator = fruits.iterator();
+        System.out.println("Iterating through the list using Iterator:");
+        while (iterator.hasNext()) {
+            //Print each element
+            System.out.println(iterator.next());
+        }
+    }
+}
+---------------------------------------------------------------------
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class IteratorExample {
+    public static void main(String[] args) {
+        // ArrayList
+        ArrayList<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Cherry");
+        fruits.add("Date");
+        fruits.add("Elderberry");
+        fruits.add("Fig");
+        // Obtain a new Iterator for this list
+        Iterator<String> iterator = fruits.iterator();
+        //Iterate through the list and remove elements that meet a specific condition
+        System.out.println("Original list:");
+        System.out.println(fruits);
+        while (iterator.hasNext()) {
+            String fruit = iterator.next();  
+            //Remove fruit if it starts with 'A'
+            if (fruit.startsWith("A")) {
+                iterator.remove();
+            }
+        }
+        //Print the list again to show the effect of removals
+        System.out.println("List after removal:");
+        System.out.println(fruits);
+    }
+}
+--------------------------------------------------------------------------
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+public class ListIteratorExample {
+    public static void main(String[] args) {
+        //Create a new ArrayList of Integer objects
+        ArrayList<Integer> numbers = new ArrayList<>();
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.add(40);
+        numbers.add(50);
+
+        //Obtain a ListIterator for this list
+        ListIterator<Integer> listIterator = numbers.listIterator();
+
+        //Forward Iteration
+        System.out.println("Original list:");
+        System.out.println(numbers);
+
+        System.out.println("\nForward iteration and modifications:");
+
+        while (listIterator.hasNext()) {
+            Integer current = listIterator.next();
+
+            if (current == 30) {
+                listIterator.add(35);  // Adds 35 after 30
+                System.out.println("Added 35 after 30.");
+            }
+
+            if (current == 40) {
+                listIterator.set(45);  // Changes 40 to 45
+                System.out.println("Modified 40 to 45.");
+            }
+        }
+
+        System.out.println("\nList after forward pass:");
+        System.out.println(numbers);
+
+        System.out.println("\nBackward iteration:");
+ 
+        while (listIterator.hasPrevious()) {
+            Integer previous = listIterator.previous();
+            System.out.println(previous); // Print each element in backward direction
+        }
+    }
+}
+---------------------------------------------------------------------------
+import java.util.HashMap;
+
+public class DictionaryApp {
+
+    //Initialize the Dictionary with a HashMap
+    private HashMap<String, String> dictionary;
+
+    public DictionaryApp() {
+        dictionary = new HashMap<>();
+        // Populating the dictionary with some words and their definitions
+        dictionary.put("apple", "A common, edible fruit produced by the apple tree.");
+        dictionary.put("java", "A high-level, class-based, object-oriented programming language.");
+        dictionary.put("program", "A set of instructions that a computer uses to perform a specific task.");
+        dictionary.put("computer", "An electronic device for storing and processing data.");
+        dictionary.put("book", "A set of written or printed pages, typically bound with a cover.");
+        dictionary.put("dictionary", "A reference book or online resource containing a list of words, with their meanings.");
+    }
+
+    //Implement a Lookup Method
+    public String getDefinition(String word) {
+        // Check if the word exists in the dictionary
+        if (dictionary.containsKey(word)) {
+            return dictionary.get(word); // Return the definition if the word is found
+        } else {
+            return "Definition not found for '" + word + "'."; 
+        }
+    }
+
+    public static void main(String[] args) {
+        DictionaryApp myDictionary = new DictionaryApp();
+        System.out.println("apple: " + myDictionary.getDefinition("apple"));
+        System.out.println("java: " + myDictionary.getDefinition("java"));
+        System.out.println("program: " + myDictionary.getDefinition("program"));
+        System.out.println("phone: " + myDictionary.getDefinition("phone"));
+        System.out.println("robot: " + myDictionary.getDefinition("robot"));
+    }
+}
+-----------------------------------------------------------------------------

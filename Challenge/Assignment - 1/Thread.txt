@@ -1,0 +1,338 @@
+
+public class DeadlockExample {
+
+    //Define two shared resources
+    private static final Object resourceA = new Object();
+    private static final Object resourceB = new Object();
+
+    public static void main(String[] args) {
+        //Implement two threads
+
+        Thread thread1 = new Thread(() -> {
+            synchronized (resourceA) {
+                System.out.println("Thread 1: Locked Resource A");
+                try {
+                    Thread.sleep(100); //Introduce delay
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                System.out.println("Thread 1: Attempting to lock Resource B...");
+                synchronized (resourceB) {
+                    System.out.println("Thread 1: Locked Resource B");
+                }
+                System.out.println("Thread 1: Released Resource B");
+            }
+            System.out.println("Thread 1: Released Resource A");
+        });
+
+        Thread thread2 = new Thread(() -> {
+            synchronized (resourceB) {
+                System.out.println("Thread 2: Locked Resource B");
+                try {
+                    Thread.sleep(100); // Step 3: Introduce delay
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                System.out.println("Thread 2: Attempting to lock Resource A...");
+                synchronized (resourceA) {
+                    System.out.println("Thread 2: Locked Resource A");
+                }
+                System.out.println("Thread 2: Released Resource A");
+            }
+            System.out.println("Thread 2: Released Resource B");
+        });
+
+        //Execute and observe
+        thread1.start();
+        thread2.start();
+    }
+}
+-------------------------------------------------------------------------------------------------
+
+import java.util.concurrent.locks.ReentrantLock;
+
+class Account {
+    private final ReentrantLock lock = new ReentrantLock();
+    private int balance;
+    private final String name;  
+
+    public Account(String name, int balance) {
+        this.name = name;
+        this.balance = balance;
+    }
+
+    public void deposit(int amount) {
+        balance += amount;
+    }
+
+    public void withdraw(int amount) {
+        balance -= amount;
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+
+    public ReentrantLock getLock() {
+        return lock;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+public class DeadlockResolutionExample {
+    public static void main(String[] args) throws InterruptedException {
+        Account account1 = new Account("Account1", 1000);
+        Account account2 = new Account("Account2", 1000);
+
+        Thread thread1 = new Thread(() -> {
+            try {
+                transferMoney(account1, account2, 100);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        Thread thread2 = new Thread(() -> {
+            try {
+                transferMoney(account2, account1, 200);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        thread1.start();
+        thread2.start();
+
+        thread1.join();
+        thread2.join();
+    }
+
+    private static void transferMoney(Account from, Account to, int amount) throws InterruptedException 
+        Account firstLock = from.getName().compareTo(to.getName()) < 0 ? from : to;
+        Account secondLock = from.getName().compareTo(to.getName()) < 0 ? to : from;
+
+        firstLock.getLock().lock(); 
+        Thread.sleep(50); // Simulate some delay
+        secondLock.getLock().lock();  
+
+        try {
+            from.withdraw(amount);
+            to.deposit(amount);
+            System.out.println("Transferred " + amount);
+        } finally {
+            firstLock.getLock().unlock();
+            secondLock.getLock().unlock();
+        }
+    }
+
+---------------------------------------------------------------------------------------------------
+
+import java.util.ArrayList;
+
+public class SharedBuffer {
+    private final int capacity = 5; 
+    private final ArrayList<Integer> buffer = new ArrayList<>();
+    public synchronized void put(int item) throws InterruptedException {
+        while (buffer.size() == capacity) {
+            System.out.println("Buffer is full. Waiting...");
+            wait();  
+        }
+        buffer.add(item);
+        System.out.println("Producer: Putting " + item + ". Buffer size: " + buffer.size());
+        notifyAll();  
+    }
+    public synchronized int get() throws InterruptedException {
+        while (buffer.isEmpty()) {
+            System.out.println("Buffer is empty. Waiting...");
+            wait();  
+        }
+        int item = buffer.remove(0);
+        System.out.println("Consumer: Getting " + item + ". Buffer size: " + buffer.size());
+        notifyAll(); 
+        return item;
+    }
+}
+public class Producer implements Runnable {
+    private final SharedBuffer sharedBuffer;
+
+    public Producer(SharedBuffer sharedBuffer) {
+        this.sharedBuffer = sharedBuffer;
+    }
+
+    @Override
+    public void run() {
+        try {
+            for (int i = 1; i <= 20; i++) {
+                sharedBuffer.put(i);
+                Thread.sleep(100); 
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+public class Consumer implements Runnable {
+    private final SharedBuffer sharedBuffer;
+
+    public Consumer(SharedBuffer sharedBuffer) {
+        this.sharedBuffer = sharedBuffer;
+    }
+
+    @Override
+    public void run() {
+        try {
+            for (int i = 0; i < 20; i++) {
+                sharedBuffer.get();
+                Thread.sleep(300); 
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        SharedBuffer sharedBuffer = new SharedBuffer();
+        Thread producerThread = new Thread(new Producer(sharedBuffer));
+        Thread consumerThread = new Thread(new Consumer(sharedBuffer));
+        producerThread.start();
+        consumerThread.start();
+        try {
+            Thread.sleep(10000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        producerThread.interrupt();
+        consumerThread.interrupt();
+    }
+}
+
+
+---------------------------------------------------------------------------------------
+
+ // Solution for Learner Hands-on Task: Real-world concurrency issuesclass ProductInventory {
+    private int stock = 0; // Shared stock variable
+
+    // Add stock to inventory (no synchronization - unsafe update)
+    public void addStock(int quantity) {
+        int temp = stock;
+        temp += quantity;
+        stock = temp; // This is a non-atomic operation, leading to a race condition
+    }
+
+    // Remove stock from inventory (no synchronization - unsafe update)
+    public void removeStock(int quantity) {
+        int temp = stock;
+        if (temp >= quantity) {
+            temp -= quantity;
+            stock = temp; // This is a non-atomic operation, leading to a race condition
+        } else {
+            System.out.println("Not enough stock to remove.");
+        }
+    }
+
+    // Get the current stock value
+    public int getStock() {
+        return stock;
+    }
+}
+
+public class UnsafeInventoryUpdate {
+
+    public static void main(String[] args) throws InterruptedException {
+        // Create a ProductInventory instance
+        ProductInventory inventory = new ProductInventory();
+
+        // Define tasks for adding and removing stock
+        Runnable addTask = () -> {
+            for (int i = 0; i < 1000; i++) {
+                inventory.addStock(1);  // Add 1 item repeatedly
+            }
+        };
+
+        Runnable removeTask = () -> {
+            for (int i = 0; i < 1000; i++) {
+                inventory.removeStock(1);  // Remove 1 item repeatedly
+            }
+        };
+
+        // Create and start multiple threads
+        Thread thread1 = new Thread(addTask);
+        Thread thread2 = new Thread(removeTask);
+        Thread thread3 = new Thread(addTask);
+        Thread thread4 = new Thread(removeTask);
+
+        thread1.start();
+        thread2.start();
+        thread3.start();
+        thread4.start();
+
+        // Wait for all threads to finish
+        thread1.join();
+        thread2.join();
+        thread3.join();
+        thread4.join();
+
+        // Print the final stock value after all threads have completed
+        System.out.println("Final stock: " + inventory.getStock());
+    }
+}
+
+---------------------------------------------------------------------------------
+
+class ProductInventory {
+    private int stock = 0; 
+    public synchronized void addStock(int quantity) {
+        int temp = stock;
+        temp += quantity;
+        stock = temp; 
+    }
+    public synchronized void removeStock(int quantity) {
+        int temp = stock;
+        if (temp >= quantity) {
+            temp -= quantity;
+            stock = temp; 
+        } else {
+            System.out.println("Not enough stock to remove.");
+        }
+    }
+    public int getStock() {
+        return stock;
+    }
+}
+public class UnsafeInventoryUpdate {
+    public static void main(String[] args) throws InterruptedException {
+        // Create a ProductInventory instance
+        ProductInventory inventory = new ProductInventory();
+        Runnable addTask = () -> {
+            for (int i = 0; i < 1000; i++) {
+                inventory.addStock(1);  
+            }
+        };
+        Runnable removeTask = () -> {
+            for (int i = 0; i < 1000; i++) {
+                inventory.removeStock(1); 
+            }
+        };
+        Thread thread1 = new Thread(addTask);
+        Thread thread2 = new Thread(removeTask);
+        Thread thread3 = new Thread(addTask);
+        Thread thread4 = new Thread(removeTask);
+
+        thread1.start();
+        thread2.start();
+        thread3.start();
+        thread4.start();
+        thread1.join();
+        thread2.join();
+        thread3.join();
+        thread4.join();
+        System.out.println("Final stock: " + inventory.getStock());
+    }
+}
+-------------------------------------------------------------------------------

@@ -1,0 +1,33 @@
+abstract class Shape {
+	public abstract double getArea();
+}
+
+class Circle extends Shape {
+	private double radius;
+
+	public Circle(double radius) {
+		this.radius = radius;
+	}
+
+	// Your code here: Override getArea() for Circle
+	@Override
+	public double getArea() {
+		return Math.PI * radius * radius;
+	}
+}
+
+class Rectangle extends Shape {
+	private double width;
+	private double height;
+
+	public Rectangle(double width, double height) {
+		this.width = width;
+		this.height = height;
+	}
+
+	// Your code here: Override getArea() for Rectangle
+	@Override
+	public double getArea() {
+		return width * height;
+	}
+}

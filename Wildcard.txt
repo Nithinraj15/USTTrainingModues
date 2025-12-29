@@ -1,0 +1,52 @@
+// ? Wildcards
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    List<?> list = new ArrayList<String>();
+	    list = new ArrayList<Integer>();
+		System.out.println("Hello World");
+	   //  list.add("Manogo"); Error cannot add the elemnt we can access it
+	}
+}
+
+------------------------------------------------------------------------------
+// ? upperbound ---> extends keyword is used
+import java.util.*;
+public class Main
+{
+    public static void printlist(List<? extends Number> list){
+        for(Number N : list){
+            System.out.print(N);
+            System.out.println();
+        }
+    }
+	public static void main(String[] args) {
+	   List<Integer> intnum = Arrays.asList(12,34,21,9);
+	   List<Double> dobnum = Arrays.asList(12.1,34.34,21.0,9.21);
+	   printlist(intnum);
+	   printlist(dobnum);
+	}
+---------------------------------------------------------------------------
+// LowerBound ---> ? super Numbers, the Integer called its super class Number it can be only the Integer type and Object Type
+
+import java.util.*;
+
+public class Main {
+    public static void addNumbers(List<? super Integer> list) {
+        list.add(10); // You can add Integer or its subclass types to the list
+        System.out.print(list);
+    }
+
+    public static void main(String[] args) {
+        List<Number> numList = new ArrayList<>();
+        addNumbers(numList); // Works because Number is a supertype of Integer
+        
+        List<Object> objList = new ArrayList<>();
+        addNumbers(objList); // Works because Object is a supertype of Integer
+    }
+}
+----------------------------------------------------------------------------
+
+
+

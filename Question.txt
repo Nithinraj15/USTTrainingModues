@@ -1,0 +1,21 @@
+basic pgm logic
+data filtering
+stream api  lamda method reference
+linked list
+object sorting
+class design
+iheritance 
+java programming 
+method overloading 
+oops
+polymorphism
+class implementation core java getter and setter object initialization
+set
+inheritance
+data structures
+console applications
+custom Exception
+exception handling
+user input handling
+ 
+
